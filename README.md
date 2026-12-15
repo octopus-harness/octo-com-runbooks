@@ -1,78 +1,88 @@
 # octo-com-runbooks
 
-**Example [octo-com](https://github.com/octopus-harness/octo-com) runbooks** — reusable `$$<command>` Markdown prompts for AI agents and human engineers.
+> **Zero-bloat, Git-native AI agent runbooks** — modular `$$<command>` Markdown prompts for multi-domain research, powered by **[octo-com](https://github.com/octopus-harness/octo-com)**, **[Octopus](https://github.com/octopus-harness/octopus)**, and **[Project Cinderblock](https://github.com/project-cinderblock)**.
 
-These are sample commands built for the Octopus ecosystem:
+[![octo-com](https://img.shields.io/badge/engine-octo--com-blue)](https://github.com/octopus-harness/octo-com)
+[![Agent Octopus](https://img.shields.io/badge/harness-Agent%20Octopus-purple)](https://github.com/octopus-harness/agent-octopus)
+[![Project Cinderblock](https://img.shields.io/badge/MCPs-Project%20Cinderblock-orange)](https://github.com/project-cinderblock)
+[![Runbooks](https://img.shields.io/badge/runbooks-24%20commands-brightgreen)](#the-runbooks)
 
-- **[octo-com](https://github.com/octopus-harness/octo-com)** (`com`) — the zero-bloat runbook engine: a sub-millisecond Rust CLI for agents (`com get <name>`) plus a keyboard-driven Ratatui TUI studio for humans. Runbooks are just Markdown files in Git — no databases, no SDKs.
-- **[Octopus](https://github.com/octopus-harness/octopus)** — the lightweight agent harness that popularized the `$$` protocol: one rule in `AGENTS.md` — when a message starts with `$$name`, run `com get name`. Context is fetched on demand and never bloats the session.
-- **[Agent Octopus](https://github.com/octopus-harness/agent-octopus)** — a multi-agent research CLI (Pydantic AI + MCP) that consumes runbooks like these. Its 6 domain specialists match the categories in this repo 1:1, and its `Ctrl+S` / `Ctrl+Y` shortcuts resolve to `$$<domain>_save_research` / `$$<domain>_save_to_notebook`.
+Instead of stuffing massive system prompts into every agent session, `octo-com-runbooks` stores **24 focused, version-controlled Markdown runbooks** fetched on demand in sub-millisecond time.
+
+## How the Ecosystem Fits Together
+
+```mermaid
+flowchart LR
+    U["User / Agent ($$chemist_find)"] --> C["octo-com (com get)"]
+    C --> R["Markdown Runbook (Git)"]
+    R --> A["Agent Octopus (6 Specialists)"]
+    A --> M["Project Cinderblock MCPs"]
+    A --> P["Memorable · NoteKing · Jupyter"]
+```
+
+- **[octo-com](https://github.com/octopus-harness/octo-com)** (`com`) — Sub-millisecond Rust CLI (`com get <name>`) and Ratatui TUI studio. Runbooks are plain Markdown files in Git — no databases, no SDKs.
+- **[Octopus](https://github.com/octopus-harness/octopus)** — Lightweight agent harness behind the `$$` protocol: one rule in `AGENTS.md` fetches context on demand so sessions stay lean.
+- **[Agent Octopus](https://github.com/octopus-harness/agent-octopus)** — Multi-agent research CLI (Pydantic AI + MCP) whose 6 domain specialists map 1:1 to this repo, with `Ctrl+S` / `Ctrl+Y` wired to `$$<domain>_save_research` / `$$<domain>_save_to_notebook`.
 
 ## The Runbooks
 
-Each research domain ships three runbooks — a lookup command and two persistence commands — following the [Octopus `$$` runbook spec](https://github.com/octopus-harness/octo-com#-the-octopus--runbook-specification):
+Each research domain ships a **lookup** command and **two persistence** commands following the [Octopus `$$` runbook spec](https://github.com/octopus-harness/octo-com#-the-octopus--runbook-specification):
 
 | Domain | Category | Find | Save to NoteKing (`Ctrl+S`) | Save to Notebook (`Ctrl+Y`) | MCP |
 | --- | --- | --- | --- | --- | --- |
-| Mythology | `mythology` | `$$god_find` | `$$god_save_research` | `$$god_save_to_notebook` | Syncretica |
-| Astronomy | `astronomy` | `$$astronomer_find` | `$$astronomer_save_research` | `$$astronomer_save_to_notebook` | Astronomer |
-| Biology | `biology` | `$$biologist_find` | `$$biologist_save_research` | `$$biologist_save_to_notebook` | Biologist |
-| Chemistry | `chemistry` | `$$chemist_find` | `$$chemist_save_research` | `$$chemist_save_to_notebook` | Chemist |
-| Physics | `physics` | `$$physicist_find` | `$$physicist_save_research` | `$$physicist_save_to_notebook` | Physicist |
-| Geopolitics | `geopolitics` | `$$statesman_find` | `$$statesman_save_research` | `$$statesman_save_to_notebook` | Statesman |
+| Mythology | `mythology` | `$$god_find` | `$$god_save_research` | `$$god_save_to_notebook` | [`syncretica-mcp`](https://github.com/project-cinderblock/syncretica-mcp) |
+| Astronomy | `astronomy` | `$$astronomer_find` | `$$astronomer_save_research` | `$$astronomer_save_to_notebook` | [`astronomer-mcp`](https://github.com/project-cinderblock/astronomer-mcp) |
+| Biology | `biology` | `$$biologist_find` | `$$biologist_save_research` | `$$biologist_save_to_notebook` | [`biologist-mcp`](https://github.com/project-cinderblock/biologist-mcp) |
+| Chemistry | `chemistry` | `$$chemist_find` | `$$chemist_save_research` | `$$chemist_save_to_notebook` | [`chemist-mcp`](https://github.com/project-cinderblock/chemist-mcp) |
+| Physics | `physics` | `$$physicist_find` | `$$physicist_save_research` | `$$physicist_save_to_notebook` | [`physicist-mcp`](https://github.com/project-cinderblock/physicist-mcp) |
+| Geopolitics | `geopolitics` | `$$statesman_find` | `$$statesman_save_research` | `$$statesman_save_to_notebook` | [`statesman-mcp`](https://github.com/project-cinderblock/statesman-mcp) |
 
-Plus shared helpers: `$$add_research` (ad-hoc notes), `$$readable_summary` / `$$readable_text` (voice-consistent rewrites), `$$content_prompt`, `$$commands`, and `$$help`.
+Plus **6 shared helpers**: `$$add_research` (ad-hoc notes), `$$readable_summary` / `$$readable_text` (voice-consistent rewrites), `$$content_prompt`, `$$commands`, and `$$help`.
 
-## MCP Integrations & Project Cinderblock
+## Anatomy of a Runbook
 
-The runbooks reference **9 MCP servers**, and **6 of them are [Project Cinderblock](https://github.com/project-cinderblock) MCPs** — one per domain specialist, matching Agent Octopus's architecture exactly:
+Every command is a plain Markdown file with a 4-line metadata header, template variables (`{{name}}`), and numbered MCP steps (excerpt from [`chemist_find.md`](chemist_find.md)):
 
-- **Project Cinderblock (6):** [`syncretica-mcp`](https://github.com/project-cinderblock/syncretica-mcp), [`astronomer-mcp`](https://github.com/project-cinderblock/astronomer-mcp), [`biologist-mcp`](https://github.com/project-cinderblock/biologist-mcp), [`chemist-mcp`](https://github.com/project-cinderblock/chemist-mcp), [`physicist-mcp`](https://github.com/project-cinderblock/physicist-mcp), [`statesman-mcp`](https://github.com/project-cinderblock/statesman-mcp). Each `$$<domain>_find` runbook drives its server's keyword/semantic search, entity profiles, counterparts, and thematic neighbors.
-- **Ecosystem (3):** **Memorable** (persistent writing rulesets used by every save command), **NoteKing** (structured research notes), and **Jupyter** ([`mcp-notebook`](https://github.com/project-cinderblock/mcp-notebook) server for notebook export).
+```markdown
+Usage: $$chemist_find `<name>`
+Args: <name>
+Description: Find a molecule or functional group in Chemist by name
+Category: chemistry
 
-## Template Variables
+Find the molecule or functional group "{{name}}" in Chemist, read-only.
 
-The runbooks never hardcode IDs. They read global variables from `~/.config/octo-com/vars.yml`:
-
-```bash
-com vars        # view active variables
-com vars edit   # open in $EDITOR
-```
-
-```yaml
-research_project_id: 3        # NoteKing project for saved notes
-writing_rules_memory_id: 5    # Memorable ruleset id for voice-consistent prose
+1. Keep the original "{{name}}" as the primary candidate. Generate spelling variants only for fallback use...
+2. Run these Chemist searches sequentially for the original "{{name}}" only:
+   - `tools.chemist.search({ q: "{{name}}", mode: "keyword", target_type: "all", limit: 10 })`
+   ...
 ```
 
 ## Quickstart
 
 ```bash
-# Install com (see https://github.com/octopus-harness/octo-com)
-# then point it at a commands directory and browse:
+# 1. Install com (https://github.com/octopus-harness/octo-com) and point it here
 com config set-dir "$PWD"
 com list
-com            # launch the TUI studio
+com            # launch the interactive TUI studio
 
-# Retrieve a runbook for an agent session (or just type $$<name> in an Octopus-style harness)
+# 2. Fetch a runbook (or type $$<name> directly in an Octopus harness)
 com get chemist_find --name caffeine
 com get astronomer_find TRAPPIST-1
 ```
 
+Global IDs (like NoteKing project IDs or Memorable ruleset IDs) live in `~/.config/octo-com/vars.yml` (`com vars edit`), never hardcoded in prompts.
+
 ## Make Them Your Own
 
-These runbooks are **examples — customize them**:
+- **Edit in the TUI** — `com` supports in-app editing (`e`), quick step-append (`a`), header scaffolding (`n`), fuzzy search (`/`), and `$EDITOR` handoff (`E`).
+- **Add a domain** — copy any `*_find` / `*_save_research` / `*_save_to_notebook` trio and register a matching specialist in [Agent Octopus](https://github.com/octopus-harness/agent-octopus#-extending-with-new-specialists--mcps).
+- **Swap persistence** — replace NoteKing ([Memorable](https://github.com/project-cinderblock) / [`mcp-notebook`](https://github.com/project-cinderblock/mcp-notebook)) steps with your own tools; only the Markdown text changes.
 
-- **Edit in the TUI** — `com` gives you in-app editing (`e`), quick step-append (`a`), header scaffolding for new commands (`n`), live fuzzy search (`/`), and `$EDITOR` handoff (`E`).
-- **Author new commands** — `com add my_command --category <cat> --args "[arg]" --desc "..."` scaffolds a valid 4-line header; keep the numbered-steps style.
-- **Add a new domain** — copy the `*_find` / `*_save_research` / `*_save_to_notebook` trio for a new MCP server, and register a matching specialist in [Agent Octopus](https://github.com/octopus-harness/agent-octopus#-extending-with-new-specialists--mcps) (MCP config + specialist definition + category mapping).
-- **Swap the persistence layer** — replace NoteKing/Jupyter calls with whatever system your team uses; only the step text changes.
-- **Share across machines** — the whole library is plain Git: commit, diff, and PR your prompts like any other code.
-
-## Ecosystem Links
+## Ecosystem
 
 | Repo | Role |
 | --- | --- |
-| [octo-com](https://github.com/octopus-harness/octo-com) | `com` CLI + TUI runbook engine (this repo's format) |
+| [octo-com](https://github.com/octopus-harness/octo-com) | `com` CLI + TUI runbook engine |
 | [Octopus](https://github.com/octopus-harness/octopus) | Agent harness and `$$` command protocol |
 | [Agent Octopus](https://github.com/octopus-harness/agent-octopus) | Multi-agent research CLI that runs these runbooks |
-| [Project Cinderblock](https://github.com/project-cinderblock) | Domain research platforms & MCP servers behind the `*_find` commands |
+| [Project Cinderblock](https://github.com/project-cinderblock) | Domain research platforms & MCP servers behind `*_find` |
